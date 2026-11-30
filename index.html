@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dima's Grade 4 Opinion Essay Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for playful headings & Inter for clean readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fdf4ff 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, .font-kid {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Smooth pulse animation for active speech button */
+        @keyframes speakPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+        }
+        .speaking-active {
+            animation: speakPulse 1.5s infinite;
+            background-color: #2563eb !important;
+            color: white !important;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Print styles so Dima can print her final essay cleanly */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .print-only-clean { box-shadow: none !important; border: 1px solid #ccc !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-sky-100 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white text-2xl shadow-md">
+                    ✍️
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">Dima’s Opinion Essay Studio</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">Imperial Int. School • Grade 4 English Writing</p>
+                </div>
+            </div>
+
+            <!-- Safari Voice Status & Controls -->
+            <div class="flex items-center gap-2">
+                <button id="enableVoiceBtn" onclick="unlockSafariAudio()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition shadow-sm border border-amber-200">
+                    <span>🔊</span>
+                    <span id="voiceStatusText">Tap to Test Voice</span>
+                </button>
+                <button onclick="stopSpeaking()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" title="Stop Voice">
+                    ⏹️ Stop
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- Parent & Student Quick Insight Banner -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-100 no-print">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+                        <span>📋</span> Assessment Analysis & What's Needed
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Great start, Dima! Let’s finish the final 2 pieces to get 10/10! 🌟</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        On <strong>Page 4</strong>, you already brainstormed a great title, strong opening, and 3 examples & reasons! To get full marks on your <strong>10-Mark Rubric</strong>, we just need to:
+                        <span class="font-semibold text-sky-700">(1) Add the missing time limit</span> (e.g., <em>1 to 2 hours</em>),
+                        <span class="font-semibold text-purple-700">(2) Write your Strong Conclusion</span>, and
+                        <span class="font-semibold text-emerald-700">(3) Combine your planner into a neat final essay</span> with transition words!
+                    </p>
+                </div>
+                <button onclick="speakText('Welcome Dima! You did an amazing job starting your Opinion Essay planner on page 4. Let us finish three easy steps together so you can get a full 10 out of 10 on your rubric! First, let us add how many hours students should use screens. Second, let us write your Strong Conclusion. Third, let us check your spelling and read your full essay aloud!')" class="shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition active:scale-95">
+                    <span>🗣️</span> Listen to Instructions
+                </button>
+            </div>
+        </section>
+
+        <!-- Step Navigation Tabs -->
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 no-print" role="tablist">
+            <button onclick="switchTab('step1')" id="tab-step1" class="tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-sky-600 text-white shadow-md transition">
+                <span>1️⃣</span> Fix & Finish Planner
+            </button>
+            <button onclick="switchTab('step2')" id="tab-step2" class="tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-white text-slate-700 hover:bg-sky-50 border border-slate-200 transition">
+                <span>2️⃣</span> Transition Words
+            </button>
+            <button onclick="switchTab('step3')" id="tab-step3" class="tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-white text-slate-700 hover:bg-sky-50 border border-slate-200 transition">
+                <span>3️⃣</span> Full Final Essay
+            </button>
+            <button onclick="switchTab('step4')" id="tab-step4" class="tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-white text-slate-700 hover:bg-sky-50 border border-slate-200 transition">
+                <span>4️⃣</span> Checklist & Rubric
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- STEP 1: INTERACTIVE PAGE 4 PLANNER (WITH POLISH TOGGLE)   -->
+        <!-- ========================================================= -->
+        <section id="panel-step1" class="step-panel space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-100 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Worksheet Page 4 • Graphic Organizer</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Your Opinion Planner</h3>
+                        <p class="text-sm text-slate-500">Tap any blue 🔊 button to hear your sentences read aloud, or switch between your draft and the spelling-fixed version!</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadPolishedVersion()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                            <span>✨</span> Fix Spelling & Grammar
+                        </button>
+                        <button onclick="loadOriginalDraft()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                            ↺ My Page 4 Draft
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prompt Reminder Box -->
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-bold uppercase text-amber-800">Teacher's Writing Prompt:</p>
+                        <p class="text-sm sm:text-base font-semibold text-slate-800">"Write an opinion essay about <u>how much time</u> students should be allowed to spend on electronic devices daily. Add a strong opening."</p>
+                    </div>
+                    <button onclick="speakText('Write an opinion essay about how much time students should be allowed to spend on electronic devices daily. Add a strong opening.')" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm">
+                        🔊 Read Prompt
+                    </button>
+                </div>
+
+                <!-- Title & Strong Opening -->
+                <div class="space-y-4 bg-sky-50/60 p-4 sm:p-5 rounded-2xl border border-sky-100">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="font-bold text-sm text-slate-700">Essay Title</label>
+                            <button onclick="speakInput('inputTitle')" class="text-xs font-bold text-sky-600 hover:text-sky-800 bg-white px-2.5 py-1 rounded-lg shadow-sm border border-sky-100">🔊 Listen</button>
+                        </div>
+                        <input id="inputTitle" type="text" oninput="syncEssay()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-sky-400 focus:border-sky-400 outline-none bg-white" />
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <label class="font-bold text-sm text-slate-700">Strong Opening (Hook + Your Opinion with Daily Time Limit)</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-semibold">Tip: Mention "1 to 2 hours"!</span>
+                                <button onclick="speakInput('inputOpening')" class="text-xs font-bold text-sky-600 hover:text-sky-800 bg-white px-2.5 py-1 rounded-lg shadow-sm border border-sky-100">🔊 Listen</button>
+                            </div>
+                        </div>
+                        <textarea id="inputOpening" rows="3" oninput="syncEssay()" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-800 leading-relaxed focus:ring-2 focus:ring-sky-400 focus:border-sky-400 outline-none bg-white"></textarea>
+                    </div>
+                </div>
+
+                <!-- 3 Examples & Reasons Grid -->
+                <div class="space-y-4">
+                    <!-- Row 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="md:col-span-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-indigo-700">Example 1</label>
+                                <button onclick="speakInput('ex1')" class="text-xs font-bold text-indigo-600 bg-white px-2 py-0.5 rounded-md border border-indigo-100">🔊</button>
+                            </div>
+                            <textarea id="ex1" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-indigo-400 outline-none"></textarea>
+                        </div>
+                        <div class="hidden md:flex md:col-span-1 items-center justify-center text-2xl text-indigo-400 font-bold">➡️</div>
+                        <div class="md:col-span-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-indigo-700">Reason 1</label>
+                                <button onclick="speakInput('res1')" class="text-xs font-bold text-indigo-600 bg-white px-2 py-0.5 rounded-md border border-indigo-100">🔊</button>
+                            </div>
+                            <textarea id="res1" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-indigo-400 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="md:col-span-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-emerald-700">Example 2</label>
+                                <button onclick="speakInput('ex2')" class="text-xs font-bold text-emerald-600 bg-white px-2 py-0.5 rounded-md border border-emerald-100">🔊</button>
+                            </div>
+                            <textarea id="ex2" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-emerald-400 outline-none"></textarea>
+                        </div>
+                        <div class="hidden md:flex md:col-span-1 items-center justify-center text-2xl text-emerald-400 font-bold">➡️</div>
+                        <div class="md:col-span-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-emerald-700">Reason 2</label>
+                                <button onclick="speakInput('res2')" class="text-xs font-bold text-emerald-600 bg-white px-2 py-0.5 rounded-md border border-emerald-100">🔊</button>
+                            </div>
+                            <textarea id="res2" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-emerald-400 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="md:col-span-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-purple-700">Example 3</label>
+                                <button onclick="speakInput('ex3')" class="text-xs font-bold text-purple-600 bg-white px-2 py-0.5 rounded-md border border-purple-100">🔊</button>
+                            </div>
+                            <textarea id="ex3" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-purple-400 outline-none"></textarea>
+                        </div>
+                        <div class="hidden md:flex md:col-span-1 items-center justify-center text-2xl text-purple-400 font-bold">➡️</div>
+                        <div class="md:col-span-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-xs uppercase text-purple-700">Reason 3</label>
+                                <button onclick="speakInput('res3')" class="text-xs font-bold text-purple-600 bg-white px-2 py-0.5 rounded-md border border-purple-100">🔊</button>
+                            </div>
+                            <textarea id="res3" rows="3" oninput="syncEssay()" class="w-full flex-1 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 bg-white focus:ring-2 focus:ring-purple-400 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MISSING PART ON WORKSHEET: STRONG CONCLUSION -->
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-5 rounded-2xl border-2 border-purple-300 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold uppercase">Missing Box on Page 4!</span>
+                            <label class="font-bold text-base text-purple-950">Strong Conclusion</label>
+                        </div>
+                        <button onclick="speakInput('inputConclusion')" class="text-xs font-bold text-purple-700 bg-white px-3 py-1.5 rounded-xl shadow-sm border border-purple-200">🔊 Listen to Conclusion</button>
+                    </div>
+                    <p class="text-xs sm:text-sm text-purple-800">
+                        This box was empty on your paper! Tap one of the starter ideas below to fill it in, or write your own ending that repeats your opinion:
+                    </p>
+                    <!-- Quick Kid-Friendly Starters -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setConclusion(1)" class="text-xs bg-white hover:bg-purple-100 text-purple-900 font-semibold px-3 py-2 rounded-xl border border-purple-200 shadow-sm transition text-left">
+                            ✨ Option A: "In conclusion, students should only spend one to two hours..."
+                        </button>
+                        <button onclick="setConclusion(2)" class="text-xs bg-white hover:bg-purple-100 text-purple-900 font-semibold px-3 py-2 rounded-xl border border-purple-200 shadow-sm transition text-left">
+                            🌟 Option B: "All in all, limiting screen time to two hours a day..."
+                        </button>
+                    </div>
+                    <textarea id="inputConclusion" rows="3" oninput="syncEssay()" placeholder="Tap an option above or type your Strong Conclusion here..." class="w-full rounded-xl border-2 border-purple-300 px-4 py-3 text-slate-800 leading-relaxed focus:ring-2 focus:ring-purple-500 outline-none bg-white"></textarea>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button onclick="switchTab('step2')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-kid font-bold text-base shadow-md transition flex items-center gap-2">
+                        Next: Pick Transition Words <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 2: TRANSITION WORDS FROM PAGE 1                      -->
+        <!-- ========================================================= -->
+        <section id="panel-step2" class="step-panel hidden space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-100 space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Worksheet Page 1 • Linking Words</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Choose Your Transition Words</h3>
+                    <p class="text-sm text-slate-600">Your rubric gives <strong>2 full marks</strong> for using linking words from Page 1. Tap any word to hear how it sounds and add it to your essay!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Opinion Starters -->
+                    <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100 space-y-2.5">
+                        <h4 class="font-bold text-sky-900 text-sm">1. Opinion Starter (Introduction)</h4>
+                        <div id="trans-intro" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Reason 1 -->
+                    <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 space-y-2.5">
+                        <h4 class="font-bold text-indigo-900 text-sm">2. First Reason Starter</h4>
+                        <div id="trans-r1" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Reason 2 -->
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 space-y-2.5">
+                        <h4 class="font-bold text-emerald-900 text-sm">3. Second Reason Starter</h4>
+                        <div id="trans-r2" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Reason 3 -->
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 space-y-2.5">
+                        <h4 class="font-bold text-amber-900 text-sm">4. Third Reason Starter</h4>
+                        <div id="trans-r3" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Conclusion -->
+                    <div class="md:col-span-2 bg-purple-50 p-4 rounded-2xl border border-purple-100 space-y-2.5">
+                        <h4 class="font-bold text-purple-900 text-sm">5. Conclusion Starter</h4>
+                        <div id="trans-conc" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-2">
+                    <button onclick="switchTab('step1')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-kid font-bold text-sm transition">
+                        ⬅️ Back to Planner
+                    </button>
+                    <button onclick="switchTab('step3')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-kid font-bold text-base shadow-md transition flex items-center gap-2">
+                        Next: Read Full Essay <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 3: COMPLETE ESSAY PREVIEW, READ-ALOUD & COPY/PRINT   -->
+        <!-- ========================================================= -->
+        <section id="panel-step3" class="step-panel hidden space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border border-slate-100 space-y-6 print-only-clean">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 no-print">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Ready to Copy onto Lined Paper</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Dima’s Complete Opinion Essay</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="readFullEssay()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+                            <span>🔊</span> Read Whole Essay Aloud
+                        </button>
+                        <button onclick="copyEssayText()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition">
+                            📋 Copy Text
+                        </button>
+                        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
+                            🖨️ Print
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Header for Neatness -->
+                <div class="flex flex-wrap justify-between text-xs sm:text-sm text-slate-500 border-b border-dashed border-slate-200 pb-3">
+                    <span><strong>Name:</strong> Dima B.</span>
+                    <span><strong>Grade:</strong> 4</span>
+                    <span><strong>Subject:</strong> English Writing</span>
+                </div>
+
+                <!-- Formatted Essay Output -->
+                <article id="finalEssayContainer" class="space-y-4 text-base sm:text-lg leading-relaxed text-slate-800 bg-amber-50/30 p-5 sm:p-7 rounded-2xl border border-amber-100">
+                    <!-- Populated dynamically via JS -->
+                </article>
+
+                <!-- Copy Toast Notification -->
+                <div id="copyToast" class="hidden text-center py-2 px-4 rounded-xl bg-emerald-600 text-white text-sm font-bold">
+                    ✅ Essay copied! You can paste it anywhere.
+                </div>
+
+                <div class="flex justify-between pt-2 no-print">
+                    <button onclick="switchTab('step2')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-kid font-bold text-sm transition">
+                        ⬅️ Back to Transitions
+                    </button>
+                    <button onclick="switchTab('step4')" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-kid font-bold text-base shadow-md transition flex items-center gap-2">
+                        Next: Student Checklist <span>✅</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 4: INTERACTIVE PAGE 3 CHECKLIST & PAGE 2 RUBRIC      -->
+        <!-- ========================================================= -->
+        <section id="panel-step4" class="step-panel hidden space-y-6">
+            <!-- Page 3 Student Checklist -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-100 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Worksheet Page 3 • Self-Check</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Student Opinion Essay Checklist</h3>
+                        <p class="text-sm text-slate-500">Tap each box after checking your essay. Tap 🔊 to hear each checklist rule!</p>
+                    </div>
+                    <div class="bg-purple-50 px-4 py-2 rounded-2xl border border-purple-200 text-center">
+                        <span class="text-xs font-bold text-purple-700 block">Checked</span>
+                        <span id="checklistScore" class="font-kid text-xl font-bold text-purple-900">0 / 16</span>
+                    </div>
+                </div>
+
+                <div id="checklistItems" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Page 2 Teacher Rubric Summary -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-100 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Worksheet Page 2 • 10 Marks Total</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">How Your Teacher Grades Your Essay (10/10 Target)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm">Goal: 10 / 10 🌟</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100">
+                        <div class="font-bold text-sky-900 mb-1">1. Intro & Opinion (2 pts)</div>
+                        <p class="text-slate-600">Clear topic + strong opinion answering "how much time daily".</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <div class="font-bold text-indigo-900 mb-1">2. Reasons & Details (3 pts)</div>
+                        <p class="text-slate-600">At least 2-3 strong reasons supported by clear examples.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+                        <div class="font-bold text-emerald-900 mb-1">3. Organization (2 pts)</div>
+                        <p class="text-slate-600">Grouped into paragraphs with linking words from Page 1.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-100">
+                        <div class="font-bold text-purple-900 mb-1">4. Conclusion (1 pt)</div>
+                        <p class="text-slate-600">Clear ending statement that repeats your opinion.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100">
+                        <div class="font-bold text-amber-900 mb-1">5. Conventions (2 pts)</div>
+                        <p class="text-slate-600">Complete sentences, correct spelling, capitals & periods.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // 1. DATA: DIMA'S ORIGINAL HANDWRITTEN DRAFT VS. POLISHED GRADE-4 VERSION
+        // =========================================================================
+        const originalDraft = {
+            title: "Smart Screen Time for Growing Minds",
+            opening: "Do you spend hours staring at a tablet or phone everyday? While screens can be fun and helpful, students should be allowed on school days so they stay healthy, focused, and active.",
+            ex1: "Playing video games or watching videos late into the night",
+            res1: "Too much on you tablet is bad unhealthy and makes your body much harder to sleep and function. Also it makes you not focus in you class",
+            ex2: "Riding you bike, playing jumping rope and exercise outside.",
+            res2: "Stepping away from you phone gives our eyes a small rest and help our body to wake up and feel nice everyday",
+            ex3: "Using a tablet for study or work.",
+            res3: "Devices are great tools for school work so setting a timer helps our students to do what they actually need before changing to play",
+            conclusion: ""
+        };
+
+        // Keeps Dima's exact voice and ideas, fixes spelling ("graet"->"great", "chaging"->"changing",
+        // "you"->"your", "everday"->"every day") and adds the specific daily time limit ("1 to 2 hours")
+        const polishedDraft = {
+            title: "Smart Screen Time for Growing Minds",
+            opening: "Do you spend hours staring at a tablet or phone every day? While screens can be fun and helpful, students should only be allowed one to two hours of screen time daily on school days so they stay healthy, focused, and active.",
+            ex1: "playing video games or watching videos late into the night",
+            res1: "Too much time on your tablet is unhealthy and makes it much harder for your body to sleep and function. Also, it makes it difficult to focus in your class.",
+            ex2: "riding your bike, playing jump rope, and exercising outside",
+            res2: "Stepping away from your phone gives your eyes a rest and helps your body wake up and feel great every day.",
+            ex3: "using a tablet for studying or schoolwork",
+            res3: "Devices are great tools for schoolwork, so setting a daily timer helps students finish what they actually need to do before changing to play.",
+            conclusion: "Students should only spend one to two hours on electronic devices each day so they can sleep well, play outside, and do their best at school."
+        };
+
+        // Transition words directly from Dima's Page 1 Worksheet
+        const transitionOptions = {
+            intro: ["In my opinion,", "I strongly believe", "From my point of view,", "I think"],
+            r1: ["First of all,", "First,", "To begin with,"],
+            r2: ["Second,", "In addition,", "Another reason is that"],
+            r3: ["Finally,", "Lastly,", "Furthermore,"],
+            conc: ["In conclusion,", "All in all,", "For all these reasons,", "As you can see,"]
+        };
+
+        let selectedTransitions = {
+            intro: "In my opinion,",
+            r1: "First of all,",
+            r2: "Second,",
+            r3: "Finally,",
+            conc: "In conclusion,"
+        };
+
+        // Page 3 Student Checklist Items
+        const checklistData = [
+            { section: "1. Introduction & Opinion", items: [
+                "I introduced my topic clearly.",
+                "I clearly stated my opinion.",
+                "I made sure my opinion answers the writing question (how much time daily)."
+            ]},
+            { section: "2. Reasons & Supporting Details", items: [
+                "I included at least TWO reasons to support my opinion.",
+                "I explained each reason clearly.",
+                "I used facts, examples, or details to support my reasons."
+            ]},
+            { section: "3. Organization & Linking Words", items: [
+                "I organized my writing into paragraphs and grouped related ideas.",
+                "I presented my reasons in a logical order.",
+                "I used linking words such as because, for example, also, and therefore."
+            ]},
+            { section: "4. Conclusion", items: [
+                "I included a concluding statement or paragraph.",
+                "My conclusion connects to my opinion."
+            ]},
+            { section: "5. Grammar, Vocabulary & Writing Conventions", items: [
+                "I wrote complete sentences.",
+                "I used appropriate vocabulary.",
+                "I checked my spelling and grammar.",
+                "I checked my capital letters and punctuation.",
+                "I reread my essay to make sure it is clear."
+            ]}
+        ];
+
+        // =========================================================================
+        // 2. SAFARI-COMPATIBLE AUDIBLE SPEECH ENGINE (iOS / iPadOS / macOS SAFE)
+        // =========================================================================
+        let preferredVoice = null;
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                // Prefer warm, clear English voices common on iPad/Safari (Samantha, Karen, Daniel, Siri, Google)
+                preferredVoice =
+                    voices.find(v => v.lang.startsWith('en') && (v.name.includes('Samantha') || v.name.includes('Karen') || v.name.includes('Ava'))) ||
+                    voices.find(v => v.lang.startsWith('en-US')) ||
+                    voices.find(v => v.lang.startsWith('en'));
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function unlockSafariAudio() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('voiceStatusText').textContent = "Voice Not Supported";
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const testUtterance = new SpeechSynthesisUtterance("Hi Dima! Voice reading is ready!");
+            if (preferredVoice) testUtterance.voice = preferredVoice;
+            testUtterance.rate = 0.92; // Slightly slower for clear Grade 4 comprehension
+            testUtterance.pitch = 1.05;
+
+            const btn = document.getElementById('enableVoiceBtn');
+            testUtterance.onstart = () => {
+                btn.classList.add('speaking-active');
+                document.getElementById('voiceStatusText').textContent = "Voice Ready!";
+            };
+            testUtterance.onend = () => {
+                btn.classList.remove('speaking-active');
+            };
+            window.speechSynthesis.speak(testUtterance);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window) || !text) return;
+            // Safari bug fix: always cancel before speaking a new utterance
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (!preferredVoice) loadVoices();
+            if (preferredVoice) utterance.voice = preferredVoice;
+            utterance.rate = 0.90;
+            utterance.pitch = 1.02;
+
+            const btn = document.getElementById('enableVoiceBtn');
+            utterance.onstart = () => btn.classList.add('speaking-active');
+            utterance.onend = () => btn.classList.remove('speaking-active');
+            utterance.onerror = () => btn.classList.remove('speaking-active');
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakInput(elementId) {
+            const el = document.getElementById(elementId);
+            if (el && el.value.trim()) {
+                speakText(el.value.trim());
+            } else {
+                speakText("This box is empty right now. Tap an option or type your idea!");
+            }
+        }
+
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                document.getElementById('enableVoiceBtn').classList.remove('speaking-active');
+            }
+        }
+
+        // =========================================================================
+        // 3. APP STATE & INTERACTIVE FUNCTIONS
+        // =========================================================================
+        function loadPolishedVersion() {
+            document.getElementById('inputTitle').value = polishedDraft.title;
+            document.getElementById('inputOpening').value = polishedDraft.opening;
+            document.getElementById('ex1').value = polishedDraft.ex1;
+            document.getElementById('res1').value = polishedDraft.res1;
+            document.getElementById('ex2').value = polishedDraft.ex2;
+            document.getElementById('res2').value = polishedDraft.res2;
+            document.getElementById('ex3').value = polishedDraft.ex3;
+            document.getElementById('res3').value = polishedDraft.res3;
+            document.getElementById('inputConclusion').value = polishedDraft.conclusion;
+            syncEssay();
+        }
+
+        function loadOriginalDraft() {
+            document.getElementById('inputTitle').value = originalDraft.title;
+            document.getElementById('inputOpening').value = originalDraft.opening;
+            document.getElementById('ex1').value = originalDraft.ex1;
+            document.getElementById('res1').value = originalDraft.res1;
+            document.getElementById('ex2').value = originalDraft.ex2;
+            document.getElementById('res2').value = originalDraft.res2;
+            document.getElementById('ex3').value = originalDraft.ex3;
+            document.getElementById('res3').value = originalDraft.res3;
+            document.getElementById('inputConclusion').value = originalDraft.conclusion;
+            syncEssay();
+        }
+
+        function setConclusion(optionNum) {
+            const box = document.getElementById('inputConclusion');
+            if (optionNum === 1) {
+                box.value = "Students should only spend one to two hours on electronic devices each day so they can sleep well, play outside, and do their best at school.";
+            } else {
+                box.value = "Limiting screen time to two hours a day helps growing minds stay healthy, active, and ready to learn.";
+            }
+            syncEssay();
+            speakText(box.value);
+        }
+
+        function renderTransitions() {
+            Object.keys(transitionOptions).forEach(category => {
+                const container = document.getElementById(`trans-${category}`);
+                container.innerHTML = '';
+                transitionOptions[category].forEach(word => {
+                    const isSelected = selectedTransitions[category] === word;
+                    const btn = document.createElement('button');
+                    btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border ${
+                        isSelected
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`;
+                    btn.textContent = word;
+                    btn.onclick = () => {
+                        selectedTransitions[category] = word;
+                        renderTransitions();
+                        syncEssay();
+                        speakText(word);
+                    };
+                    container.appendChild(btn);
+                });
+            });
+        }
+
+        function buildEssayParagraphs() {
+            const title = document.getElementById('inputTitle').value.trim();
+            const opening = document.getElementById('inputOpening').value.trim();
+            const ex1 = document.getElementById('ex1').value.trim();
+            const res1 = document.getElementById('res1').value.trim();
+            const ex2 = document.getElementById('ex2').value.trim();
+            const res2 = document.getElementById('res2').value.trim();
+            const ex3 = document.getElementById('ex3').value.trim();
+            const res3 = document.getElementById('res3').value.trim();
+            const conc = document.getElementById('inputConclusion').value.trim() || "[Please add your Strong Conclusion in Step 1!]";
+
+            // Combine opening with selected opinion transition neatly
+            const introPara = `${opening}`;
+            const body1 = `${selectedTransitions.r1} ${res1} For example, ${ex1.charAt(0).toLowerCase() + ex1.slice(1)}.`;
+            const body2 = `${selectedTransitions.r2} ${res2} For instance, ${ex2.charAt(0).toLowerCase() + ex2.slice(1)} keeps your body strong.`;
+            const body3 = `${selectedTransitions.r3} ${res3} For example, ${ex3.charAt(0).toLowerCase() + ex3.slice(1)} is helpful when you manage your time.`;
+            const concPara = `${selectedTransitions.conc} ${conc}`;
+
+            return { title, introPara, body1, body2, body3, concPara };
+        }
+
+        function syncEssay() {
+            const { title, introPara, body1, body2, body3, concPara } = buildEssayParagraphs();
+            const container = document.getElementById('finalEssayContainer');
+
+            container.innerHTML = `
+                <h4 class="font-kid text-2xl sm:text-3xl font-bold text-center text-slate-900 pb-2">${escapeHtml(title)}</h4>
+                <p class="indent-8"><span class="bg-sky-100 text-sky-900 font-semibold px-1.5 py-0.5 rounded">Introduction:</span> ${escapeHtml(introPara)}</p>
+                <p class="indent-8"><span class="bg-indigo-100 text-indigo-900 font-semibold px-1.5 py-0.5 rounded">Reason 1:</span> ${escapeHtml(body1)}</p>
+                <p class="indent-8"><span class="bg-emerald-100 text-emerald-900 font-semibold px-1.5 py-0.5 rounded">Reason 2:</span> ${escapeHtml(body2)}</p>
+                <p class="indent-8"><span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded">Reason 3:</span> ${escapeHtml(body3)}</p>
+                <p class="indent-8"><span class="bg-purple-100 text-purple-900 font-semibold px-1.5 py-0.5 rounded">Conclusion:</span> ${escapeHtml(concPara)}</p>
+            `;
+        }
+
+        function readFullEssay() {
+            const { title, introPara, body1, body2, body3, concPara } = buildEssayParagraphs();
+            const fullText = `${title}. ${introPara} ${body1} ${body2} ${body3} ${concPara}`;
+            speakText(fullText);
+        }
+
+        function copyEssayText() {
+            const { title, introPara, body1, body2, body3, concPara } = buildEssayParagraphs();
+            const plainText = `${title}\n\n${introPara}\n\n${body1}\n\n${body2}\n\n${body3}\n\n${concPara}`;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = plainText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistItems');
+            container.innerHTML = '';
+            let index = 0;
+
+            checklistData.forEach(group => {
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5';
+
+                const heading = document.createElement('h4');
+                heading.className = 'font-bold text-sm text-slate-800';
+                heading.textContent = group.section;
+                groupDiv.appendChild(heading);
+
+                group.items.forEach(itemText => {
+                    const id = `chk-${index++}`;
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 hover:border-purple-300 transition';
+
+                    row.innerHTML = `
+                        <label for="${id}" class="flex items-center gap-3 cursor-pointer flex-1 select-none">
+                            <input id="${id}" type="checkbox" onchange="updateChecklistCount()" class="w-5 h-5 rounded text-purple-600 focus:ring-purple-500 cursor-pointer">
+                            <span class="text-sm text-slate-700 font-medium">${escapeHtml(itemText)}</span>
+                        </label>
+                        <button type="button" onclick="speakText('${itemText.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold">
+                            🔊
+                        </button>
+                    `;
+                    groupDiv.appendChild(row);
+                });
+
+                container.appendChild(groupDiv);
+            });
+        }
+
+        function updateChecklistCount() {
+            const boxes = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+            const checked = Array.from(boxes).filter(b => b.checked).length;
+            document.getElementById('checklistScore').textContent = `${checked} / ${boxes.length}`;
+            if (checked === boxes.length) {
+                speakText("Amazing job Dima! You checked every single box on your checklist! You are ready to turn in your essay!");
+            }
+        }
+
+        function switchTab(tabId) {
+            // Hide all panels
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+
+            // Update active button style
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-white text-slate-700 hover:bg-sky-50 border border-slate-200 transition';
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.className = 'tab-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-kid font-semibold text-sm sm:text-base bg-sky-600 text-white shadow-md transition';
+
+            syncEssay();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;");
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            loadPolishedVersion();
+            renderTransitions();
+            renderChecklist();
+            syncEssay();
+        };
+    </script>
+</body>
+</html>
